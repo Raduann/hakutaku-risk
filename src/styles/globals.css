@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-hk-bg-primary:     #0D0D1A;
+  --color-hk-bg-secondary:   #161625;
+  --color-hk-bg-tertiary:    #1E1E30;
+  --color-hk-bg-hover:       #252540;
+
+  --color-hk-orange-500:     #C47A3A;
+  --color-hk-orange-400:     #D49050;
+  --color-hk-orange-600:     #A86830;
+  --color-hk-orange-900:     #2A1A0A;
+
+  --color-hk-green-500:      #5A9E6F;
+  --color-hk-green-900:      #0A1F10;
+
+  --color-hk-yellow-500:     #C4A832;
+  --color-hk-yellow-900:     #1F1A08;
+
+  --color-hk-red-500:        #C44040;
+  --color-hk-red-900:        #1F0A0A;
+
+  --color-hk-text-primary:   #D0D0DC;
+  --color-hk-text-secondary: #8888A0;
+  --color-hk-text-tertiary:  #555570;
+
+  --color-hk-win-light:      #4A4A60;
+  --color-hk-win-dark:       #0A0A15;
+  --color-hk-win-face:       #1E1E30;
+
+  --font-pixel: "Silkscreen", "Courier New", monospace;
+  --font-mono: "VT323", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+}
+
+/* Base */
+html, body {
+  background-color: #0D0D1A;
+  color: #D0D0DC;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 16px;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+/* ========== WINDOWS SHELL PRIMITIVES ========== */
+
+/* Raised panel (outset look) */
+.win-panel {
+  border: 2px solid;
+  border-color: #4A4A60 #0A0A15 #0A0A15 #4A4A60;
+  background: #1E1E30;
+}
+
+/* Sunken area (inset look) */
+.win-inset {
+  border: 2px solid;
+  border-color: #0A0A15 #4A4A60 #4A4A60 #0A0A15;
+  background: #0D0D1A;
+}
+
+/* Window container */
+.win-window {
+  border: 2px solid;
+  border-color: #4A4A60 #0A0A15 #0A0A15 #4A4A60;
+  background: #161625;
+}
+
+/* Title bar */
+.win-titlebar {
+  background: linear-gradient(90deg, #C47A3A 0%, #7A4A20 100%);
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.win-titlebar-inactive {
+  background: linear-gradient(90deg, #555570 0%, #333348 100%);
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.win-titlebar-text {
+  font-family: "Silkscreen", monospace;
+  font-size: 12px;
+  color: #0D0D1A;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-shadow: none;
+}
+
+/* Title bar buttons */
+.win-btn-close,
+.win-btn-minimize,
+.win-btn-maximize {
+  width: 16px;
+  height: 14px;
+  border: 2px solid;
+  border-color: #4A4A60 #0A0A15 #0A0A15 #4A4A60;
+  background: #1E1E30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: "Silkscreen", monospace;
+  font-size: 8px;
+  color: #D0D0DC;
+  line-height: 1;
+  padding: 0;
+}
+.win-btn-close:active,
+.win-btn-minimize:active,
+.win-btn-maximize:active {
+  border-color: #0A0A15 #4A4A60 #4A4A60 #0A0A15;
+}
+
+/* Windows button */
+.win-btn {
+  border: 2px solid;
+  border-color: #4A4A60 #0A0A15 #0A0A15 #4A4A60;
+  background: #1E1E30;
+  padding: 4px 16px;
+  font-family: "Silkscreen", monospace;
+  font-size: 12px;
+  color: #D0D0DC;
+  cursor: pointer;
+  transition: none;
+}
+.win-btn:hover {
+  background: #252540;
+}
+.win-btn:active {
+  border-color: #0A0A15 #4A4A60 #4A4A60 #0A0A15;
+  padding: 5px 15px 3px 17px;
+}
+
+/* Primary button (orange) */
+.win-btn-primary {
+  border: 2px solid;
+  border-color: #D49050 #7A4A20 #7A4A20 #D49050;
+  background: #C47A3A;
+  padding: 4px 16px;
+  font-family: "Silkscreen", monospace;
+  font-size: 12px;
+  color: #0D0D1A;
+  font-weight: 700;
+  cursor: pointer;
+}
+.win-btn-primary:hover {
+  background: #D49050;
+}
+.win-btn-primary:active {
+  border-color: #7A4A20 #D49050 #D49050 #7A4A20;
+}
+
+/* ========== CARD (replaces hk-card) ========== */
+.hk-card {
+  border: 2px solid;
+  border-color: #4A4A60 #0A0A15 #0A0A15 #4A4A60;
+  background: #161625;
+  padding: 12px;
+  position: relative;
+}
+.hk-card:hover {
+  background: #1a1a2d;
+}
+
+/* ========== INPUT STYLES ========== */
+.hk-input {
+  border: 2px solid;
+  border-color: #0A0A15 #4A4A60 #4A4A60 #0A0A15;
+  background: #0D0D1A;
+  color: #D0D0DC;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  padding: 6px 8px;
+  outline: none;
+  width: 100%;
+}
+.hk-input:focus {
+  border-color: #0A0A15 #C47A3A #C47A3A #0A0A15;
+}
+.hk-input::placeholder {
+  color: #555570;
+}
+
+/* Select */
+select {
+  border: 2px solid;
+  border-color: #0A0A15 #4A4A60 #4A4A60 #0A0A15;
+  background: #0D0D1A;
+  color: #D0D0DC;
+  font-family: "VT323", monospace;
+  font-size: 18px;
+  padding: 4px 8px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ========== SLIDER ========== */
+input[type="range"].hk-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border: 2px solid;
+  border-color: #0A0A15 #4A4A60 #4A4A60 #0A0A15;
+  background: #0D0D1A;
+  outline: none;
+}
+input[type="range"].hk-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 20px;
+  border: 2px solid;
+  border-color: #4A4A60 #0A0A15 #0A0A15 #4A4A60;
+  background: #C47A3A;
+  cursor: pointer;
+}
+input[type="range"].hk-slider::-moz-range-thumb {
+  width: 12px;
+  height: 20px;
+  border: 2px solid;
+  border-color: #4A4A60 #0A0A15 #0A0A15 #4A4A60;
+  background: #C47A3A;
+  cursor: pointer;
+}
+
+/* ========== PIXELATED GRID BACKGROUND ========== */
+.hk-grid-bg {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(74, 74, 96, 0.06) 0px, transparent 1px, transparent 32px),
+    repeating-linear-gradient(90deg, rgba(74, 74, 96, 0.06) 0px, transparent 1px, transparent 32px);
+}
+
+/* ========== SCANLINES (pixel CRT) ========== */
+.hk-scanlines::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.04) 0px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.hk-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes pulse-glow-red {
+  0%, 100% { box-shadow: inset 0 0 6px rgba(196, 64, 64, 0.1); }
+  50% { box-shadow: inset 0 0 12px rgba(196, 64, 64, 0.3); }
+}
+.hk-pulse-critical {
+  animation: pulse-glow-red 2s ease-in-out infinite;
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.hk-radar-spin {
+  animation: radar-spin 8s linear infinite;
+}
+
+.hk-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========== SCROLLBAR (Windows style) ========== */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0D1A;
+  border: 1px solid #4A4A60;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      #161625 2px,
+      #161625 4px
+    );
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid;
+  border-color: #4A4A60 #0A0A15 #0A0A15 #4A4A60;
+  background: #1E1E30;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #252540;
+}
+::-webkit-scrollbar-button {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid;
+  border-color: #4A4A60 #0A0A15 #0A0A15 #4A4A60;
+  background: #1E1E30;
+}
+
+/* ========== PIXEL LOGO ========== */
+.hk-logo-pixel {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* ========== STATUS BAR (Windows taskbar style) ========== */
+.win-statusbar {
+  border: 2px solid;
+  border-color: #0A0A15 #4A4A60 #4A4A60 #0A0A15;
+  background: #161625;
+  padding: 2px 6px;
+  font-family: "VT323", monospace;
+  font-size: 16px;
+  color: #8888A0;
+}
+
+/* ========== DITHER PATTERN ========== */
+.win-dither {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(74, 74, 96, 0.08) 2px,
+      rgba(74, 74, 96, 0.08) 4px
+    );
+}
